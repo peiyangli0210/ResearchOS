@@ -26,3 +26,6 @@ __pycache__/
 
 # Application logs
 *.log
+
+# Personal learning notes (local only)
+/learningnote/
