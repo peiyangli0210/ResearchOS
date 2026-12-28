@@ -1,4 +1,4 @@
-"""Offline regression tests for ranking and scoring."""
+"""Unit tests for retrieval evaluation."""
 
 import unittest
 
@@ -8,7 +8,6 @@ from retrieval.evaluation import rank, score
 class RetrievalTests(unittest.TestCase):
 
     def test_cosine_not_raw_dot_product(self):
-        """Verify normalization before ranking."""
 
         docs = {
             "A": [30, 40],
@@ -21,7 +20,6 @@ class RetrievalTests(unittest.TestCase):
         )
 
     def test_ties_use_id(self):
-        """Verify deterministic tie-breaking."""
 
         docs = {
             "B": [1, 0],
@@ -34,7 +32,6 @@ class RetrievalTests(unittest.TestCase):
         )
 
     def test_cutoff(self):
-        """Verify precision, recall and reciprocal rank."""
 
         ids = list("FBAECD")
 
@@ -51,7 +48,6 @@ class RetrievalTests(unittest.TestCase):
         )
 
     def test_miss(self):
-        """Verify queries with no relevant results."""
 
         self.assertEqual(
             score(["A", "B"], {"B"}, 1),
@@ -64,7 +60,6 @@ class RetrievalTests(unittest.TestCase):
         )
 
     def test_short_list(self):
-        """Count missing result positions as misses."""
 
         self.assertEqual(
             score(["B"], {"B"}, 3),
@@ -72,28 +67,37 @@ class RetrievalTests(unittest.TestCase):
         )
 
     def test_bad_vectors(self):
-        """Reject zero, invalid and mismatched vectors."""
 
-        for v in (
+        invalid_vectors = [
             [0, 0],
             [1],
             [float("nan"), 1],
             [float("inf"), 0],
-        ):
+        ]
+
+        for v in invalid_vectors:
+
             with self.subTest(v=v):
+
                 with self.assertRaises(ValueError):
-                    rank([1, 0], {"A": v})
+                    rank(
+                        [1, 0],
+                        {"A": v},
+                    )
 
     def test_bad_labels_or_cutoff(self):
-        """Reject duplicate IDs and invalid evaluation inputs."""
 
-        for args in [
+        invalid_cases = [
             (["B", "B"], {"B"}, 2),
             (["B"], set(), 1),
             (["B"], {"B"}, 0),
             (["B"], {"B"}, True),
-        ]:
+        ]
+
+        for args in invalid_cases:
+
             with self.subTest(args=args):
+
                 with self.assertRaises(ValueError):
                     score(*args)
 
