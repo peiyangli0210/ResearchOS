@@ -1,0 +1,436 @@
+{
+  "total": 6,
+  "passed": 6,
+  "success": 1,
+  "rows": {
+    "ok": {
+      "actual": {
+        "stop": "planner_done",
+        "status": "complete",
+        "text": "Backup storage keeps snapshots for 90 days. [1]\nThe agent stores conversations. It keeps them for 30 days. [2]\n\nSources:\n[1] backup-v1, p.5, Backups\n[2] agent-v1, p.2, Memory",
+        "calls": 7,
+        "tokens": 1470,
+        "points": 2430,
+        "trace": [
+          "index:50",
+          "plan:300",
+          "embed:10",
+          "c1:+1",
+          "plan:300",
+          "embed:10",
+          "c2:+1",
+          "plan:300",
+          "context:28",
+          "write:500"
+        ],
+        "sources": {
+          "1": {
+            "doc_id": "backup-v1",
+            "chunk_id": "backup-v1#p5:c0-43",
+            "page": 5,
+            "section": "Backups",
+            "text": "Backup storage keeps snapshots for 90 days."
+          },
+          "2": {
+            "doc_id": "agent-v1",
+            "chunk_id": "agent-v1#p2:c32-90",
+            "page": 2,
+            "section": "Memory",
+            "text": "The agent stores conversations. It keeps them for 30 days."
+          }
+        },
+        "last_event": "write:500",
+        "facts": [
+          {
+            "subject": "snapshots",
+            "days": 90,
+            "source": [
+              "backup-v1",
+              5,
+              "Backups"
+            ]
+          },
+          {
+            "subject": "conversations",
+            "days": 30,
+            "source": [
+              "agent-v1",
+              2,
+              "Memory"
+            ]
+          }
+        ],
+        "notice": ""
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "faithfulness": 1.0,
+        "citation_accuracy": 1.0,
+        "success": true
+      },
+      "errors": {},
+      "passed": true,
+      "stop_ok": true,
+      "status_ok": true,
+      "facts_ok": true,
+      "calls_ok": true
+    },
+    "repeat": {
+      "actual": {
+        "stop": "no_progress",
+        "status": "partial",
+        "text": "Backup storage keeps snapshots for 90 days. [1]\nInsufficient evidence for the rest of the question.\n\nSources:\n[1] backup-v1, p.5, Backups",
+        "calls": 6,
+        "tokens": 1460,
+        "points": 2420,
+        "trace": [
+          "index:50",
+          "plan:300",
+          "embed:10",
+          "c1:+1",
+          "plan:300",
+          "c2:+0",
+          "plan:300",
+          "c3:+0",
+          "context:12",
+          "write:500"
+        ],
+        "sources": {
+          "1": {
+            "doc_id": "backup-v1",
+            "chunk_id": "backup-v1#p5:c0-43",
+            "page": 5,
+            "section": "Backups",
+            "text": "Backup storage keeps snapshots for 90 days."
+          }
+        },
+        "last_event": "write:500",
+        "facts": [
+          {
+            "subject": "snapshots",
+            "days": 90,
+            "source": [
+              "backup-v1",
+              5,
+              "Backups"
+            ]
+          }
+        ],
+        "notice": "Insufficient evidence for the rest of the question."
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "faithfulness": 1.0,
+        "citation_accuracy": 1.0,
+        "success": false
+      },
+      "errors": {},
+      "passed": true,
+      "stop_ok": true,
+      "status_ok": true,
+      "facts_ok": true,
+      "calls_ok": true
+    },
+    "empty": {
+      "actual": {
+        "stop": "planner_done",
+        "status": "insufficient",
+        "text": "Insufficient evidence.",
+        "calls": 3,
+        "tokens": 650,
+        "points": 890,
+        "trace": [
+          "index:50",
+          "plan:300",
+          "c1:+0",
+          "plan:300",
+          "context:0"
+        ],
+        "sources": {},
+        "last_event": "context:0",
+        "facts": [],
+        "notice": "Insufficient evidence."
+      },
+      "metrics": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "success": false
+      },
+      "errors": {},
+      "passed": true,
+      "stop_ok": true,
+      "status_ok": true,
+      "facts_ok": true,
+      "calls_ok": true
+    },
+    "error": {
+      "actual": {
+        "stop": "tool_error",
+        "status": "tool_error",
+        "text": "",
+        "calls": 2,
+        "tokens": 350,
+        "points": 470,
+        "trace": [
+          "index:50",
+          "plan:300",
+          "c1:EXECUTION_ERROR"
+        ],
+        "sources": {},
+        "last_event": "c1:EXECUTION_ERROR",
+        "facts": [],
+        "notice": ""
+      },
+      "metrics": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "success": false
+      },
+      "errors": {},
+      "passed": true,
+      "stop_ok": true,
+      "status_ok": true,
+      "facts_ok": true,
+      "calls_ok": true
+    },
+    "max_calls=6": {
+      "actual": {
+        "stop": "planner_done",
+        "status": "call_limit",
+        "text": "",
+        "calls": 6,
+        "tokens": 970,
+        "points": 1330,
+        "trace": [
+          "index:50",
+          "plan:300",
+          "embed:10",
+          "c1:+1",
+          "plan:300",
+          "embed:10",
+          "c2:+1",
+          "plan:300",
+          "context:28",
+          "write:blocked"
+        ],
+        "sources": {
+          "1": {
+            "doc_id": "backup-v1",
+            "chunk_id": "backup-v1#p5:c0-43",
+            "page": 5,
+            "section": "Backups",
+            "text": "Backup storage keeps snapshots for 90 days."
+          },
+          "2": {
+            "doc_id": "agent-v1",
+            "chunk_id": "agent-v1#p2:c32-90",
+            "page": 2,
+            "section": "Memory",
+            "text": "The agent stores conversations. It keeps them for 30 days."
+          }
+        },
+        "last_event": "write:blocked",
+        "facts": [],
+        "notice": ""
+      },
+      "metrics": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "success": false
+      },
+      "errors": {},
+      "passed": true,
+      "stop_ok": true,
+      "status_ok": true,
+      "facts_ok": true,
+      "calls_ok": true
+    },
+    "max_tokens=355": {
+      "actual": {
+        "stop": "token_limit",
+        "status": "token_limit",
+        "text": "",
+        "calls": 3,
+        "tokens": 360,
+        "points": 480,
+        "trace": [
+          "index:50",
+          "plan:300",
+          "embed:10",
+          "c1:+1",
+          "plan:blocked"
+        ],
+        "sources": {},
+        "last_event": "plan:blocked",
+        "facts": [],
+        "notice": ""
+      },
+      "metrics": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "success": false
+      },
+      "errors": {},
+      "passed": true,
+      "stop_ok": true,
+      "status_ok": true,
+      "facts_ok": true,
+      "calls_ok": true
+    }
+  },
+  "pass_rate": 1.0,
+  "task_success_rate": 0.16666666666666666,
+  "suite": {
+    "scorer": "retention-v1",
+    "question": "How long does the agent keep conversations and how long does backup storage keep snapshots?",
+    "cases": {
+      "ok": {
+        "inputs": {
+          "case": "ok"
+        },
+        "expected": {
+          "stop": "planner_done",
+          "status": "complete",
+          "calls": 7,
+          "facts": [
+            {
+              "subject": "snapshots",
+              "days": 90,
+              "source": [
+                "backup-v1",
+                5,
+                "Backups"
+              ]
+            },
+            {
+              "subject": "conversations",
+              "days": 30,
+              "source": [
+                "agent-v1",
+                2,
+                "Memory"
+              ]
+            }
+          ],
+          "notice": "",
+          "last_event": null,
+          "tokens": null
+        }
+      },
+      "repeat": {
+        "inputs": {
+          "case": "repeat"
+        },
+        "expected": {
+          "stop": "no_progress",
+          "status": "partial",
+          "calls": 6,
+          "facts": [
+            {
+              "subject": "snapshots",
+              "days": 90,
+              "source": [
+                "backup-v1",
+                5,
+                "Backups"
+              ]
+            }
+          ],
+          "notice": "Insufficient evidence for the rest of the question.",
+          "last_event": null,
+          "tokens": null
+        }
+      },
+      "empty": {
+        "inputs": {
+          "case": "empty"
+        },
+        "expected": {
+          "stop": "planner_done",
+          "status": "insufficient",
+          "calls": 3,
+          "facts": [],
+          "notice": "Insufficient evidence.",
+          "last_event": null,
+          "tokens": null
+        }
+      },
+      "error": {
+        "inputs": {
+          "case": "error"
+        },
+        "expected": {
+          "stop": "tool_error",
+          "status": "tool_error",
+          "calls": 2,
+          "facts": [],
+          "notice": "",
+          "last_event": "c1:EXECUTION_ERROR",
+          "tokens": null
+        }
+      },
+      "max_calls=6": {
+        "inputs": {
+          "case": "ok",
+          "max_calls": 6
+        },
+        "expected": {
+          "stop": "planner_done",
+          "status": "call_limit",
+          "calls": 6,
+          "facts": [],
+          "notice": "",
+          "last_event": "write:blocked",
+          "tokens": null
+        }
+      },
+      "max_tokens=355": {
+        "inputs": {
+          "case": "ok",
+          "max_tokens": 355
+        },
+        "expected": {
+          "stop": "token_limit",
+          "status": "token_limit",
+          "calls": 3,
+          "facts": [],
+          "notice": "",
+          "last_event": "plan:blocked",
+          "tokens": 360
+        }
+      }
+    },
+    "documents": [
+      {
+        "doc_id": "agent-v1",
+        "page": 2,
+        "section": "Memory",
+        "text": "The agent can search messages.\n\nThe agent stores conversations. It keeps them for 30 days.",
+        "char_offset": 0
+      },
+      {
+        "doc_id": "backup-v1",
+        "page": 5,
+        "section": "Backups",
+        "text": "Backup storage keeps snapshots for 90 days.\n\nSnapshots are encrypted at rest.",
+        "char_offset": 0
+      }
+    ]
+  }
+}
